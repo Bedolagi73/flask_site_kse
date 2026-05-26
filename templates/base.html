@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наш сайт-визитка</title>
+    <style>
+        /* Базовые настройки */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff5f5;
+            color: #4a4a4a;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Верхнее меню (Шапка) */
+        nav {
+            background-color: #ffb6c1;
+            width: 100%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 20px;
+            position: relative;
+        }
+
+        /* Контейнер для логотипа */
+        .logo-container {
+            position: absolute;
+            left: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .flower-logo {
+            width: 32px;
+            height: 32px;
+            fill: white;
+            opacity: 0.9;
+            transition: transform 0.3s ease;
+        }
+
+        /* Ссылки в меню */
+        nav .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background-color 0.3s, transform 0.1s;
+            text-align: center;
+        }
+
+        nav a:hover {
+            background-color: #ff91a4;
+        }
+
+        nav a:active {
+            transform: scale(0.95); /* Эффект нажатия кнопки */
+        }
+
+        /* Основной контейнер */
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+            max-width: 500px;
+            width: 90%;
+            margin: 30px auto;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        h1 {
+            color: #ff69b4;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* --- ИСПРАВЛЕННЫЕ СТИЛИ ДЛЯ АДАПТИВНЫХ КАРТИНОК --- */
+        .profile-img {
+            width: 100%;
+            height: auto; /* Позволяет высоте подстраиваться автоматически */
+            object-fit: contain; /* Картинка масштабируется, чтобы полностью поместиться без обрезки */
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            /* Устанавливаем максимальную высоту, чтобы на десктопе фото не было слишком огромным */
+            max-height: 500px;
+        }
+
+        /* Простая анимация появления контента */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- АДАПТИВ СТИЛИ ДЛЯ МОБИЛЬНЫХ (Экран меньше 600px) --- */
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column; /* Элементы встают друг под друга */
+                gap: 15px;
+                padding: 15px 10px;
+            }
+
+            .logo-container {
+                position: static; /* Возвращаем цветочек в общий поток сверху */
+                margin-bottom: 5px;
+            }
+
+            nav .nav-links {
+                flex-direction: column; /* Кнопки меню становятся списком */
+                width: 100%;
+                gap: 8px;
+            }
+
+            nav a {
+                display: block;
+                width: 100%; /* Кнопки растягиваются на всю ширину экрана */
+                padding: 12px; /* Крупнее, чтобы удобно нажимать пальцем */
+                font-size: 1rem;
+                background-color: rgba(255, 255, 255, 0.15); /* Делаем легкую подложку кнопкам */
+            }
+
+            .container {
+                margin-top: 20px;
+                padding: 20px; /* Немного уменьшаем внутренние отступы карточки */
+                width: 92%;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+
+            /* На очень маленьких экранах уменьшаем max-height фото, чтобы оно не занимало весь экран */
+            .profile-img {
+                max-height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <svg class="flower-logo" viewBox="0 0 24 24">
+                <path d="M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,2A4,4 0 0,1 16,6A4,4 0 0,1 12,10A4,4 0 0,1 8,6A4,4 0 0,1 12,2M12,14A4,4 0 0,1 16,18A4,4 0 0,1 12,22A4,4 0 0,1 8,18A4,4 0 0,1 12,14M22,12A4,4 0 0,1 18,16A4,4 0 0,1 14,12A4,4 0 0,1 18,8A4,4 0 0,1 22,12M10,12A4,4 0 0,1 6,16A4,4 0 0,1 2,12A4,4 0 0,1 6,8A4,4 0 0,1 10,12Z" />
+            </svg>
+        </div>
+
+        <div class="nav-links">
+            <a href="/ksenia">Ксения Захаренко</a>
+            <a href="/anastasia">Анастасия Есина</a>
+            <a href="/together">Мы вдвоём</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>
